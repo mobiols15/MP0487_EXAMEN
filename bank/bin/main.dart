@@ -149,7 +149,8 @@ void processTransaction(List<BankAccount> accounts, {required bool isDeposit}) {
   print(isDeposit
       ? AppConstants.depositSuccessMessage
       : AppConstants.withdrawalSuccessMessage);
-  print('New balance: ${formatCurrency(account.balance-amount)}');
+      account.balance-=amount;
+  print('New balance: ${formatCurrency(account.balance)}');
 }
 
 void closeAccount(List<BankAccount> accounts) {
