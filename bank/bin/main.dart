@@ -149,6 +149,7 @@ void processTransaction(List<BankAccount> accounts, {required bool isDeposit}) {
   print(isDeposit
       ? AppConstants.depositSuccessMessage
       : AppConstants.withdrawalSuccessMessage);
+      account.balance-=amount;
   print('New balance: ${formatCurrency(account.balance)}');
 }
 
